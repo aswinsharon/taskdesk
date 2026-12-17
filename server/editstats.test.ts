@@ -58,3 +58,10 @@ test('fuzz: lineDiff agrees with a plain LCS and never goes below zero', () => {
     assert.ok(e.added >= 0 && e.removed >= 0);
   }
 });
+
+test('editStats matches common suffix lines at index zero', () => {
+  assert.deepEqual(editStats('a\nb', 'b'), { added: 0, removed: 1 });
+  assert.deepEqual(editStats('a\nb', 'x\na\nb'), { added: 1, removed: 0 });
+  assert.deepEqual(editStats('return x', 'log()\nreturn x'), { added: 1, removed: 0 });
+  assert.deepEqual(editStats('x', 'x'), { added: 0, removed: 0 });
+});
